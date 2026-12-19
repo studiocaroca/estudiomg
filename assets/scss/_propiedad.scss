@@ -1,0 +1,658 @@
+// Ficha de una propiedad (propiedad.html?p=<slug>), armada por
+// assets/js/propiedad.js. Fondo whitesmoke como la búsqueda de la home.
+// Los colores y fuentes van explícitos: las reglas globales de ATP ponen
+// los títulos en blanco y mayúscula, los párrafos en arena y el body negro.
+
+body.pagina-ficha {
+  background: whitesmoke;
+
+  &.ficha-visor-abierto {
+    overflow: hidden;
+  }
+}
+
+.ficha {
+  // Debajo de la barra fija (75px) con aire.
+  padding: 110px 0 90px;
+  color: $mg-bordo;
+  min-height: 70vh;
+
+  @media (max-width: 767px) {
+    padding: 95px 0 60px;
+  }
+
+  p,
+  li,
+  dt,
+  dd {
+    font-family: $font-family-base;
+    color: $mg-bordo;
+    opacity: 1;
+  }
+}
+
+.ficha-aviso,
+.ficha-vacia p {
+  font-size: 1.05rem;
+}
+
+.ficha-vacia {
+  text-align: center;
+  padding: 60px 15px;
+
+  .ficha-titulo {
+    margin-bottom: 16px;
+  }
+
+  .ficha-btn {
+    display: inline-flex;
+    width: auto;
+    margin-top: 12px;
+  }
+}
+
+.ficha-volver {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-family: $font-family-display;
+  font-size: 0.8rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: $mg-cacao;
+  margin-bottom: 22px;
+
+  .fa {
+    font-size: 1.2rem;
+  }
+
+  &:hover,
+  &:focus {
+    color: $mg-bordo;
+    text-decoration: none;
+  }
+}
+
+// ---- Cabecera: tipo, título, resumen y precio ----
+.ficha-cabecera {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 16px 40px;
+  margin-bottom: 26px;
+
+  @media (max-width: 767px) {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+}
+
+.ficha .ficha-tipo {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+  font-family: $font-family-display;
+  font-size: 0.8rem !important;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: $mg-cacao;
+  margin-bottom: 10px;
+
+  .prop-badge {
+    position: static;
+  }
+}
+
+.ficha-titulo {
+  font-family: $font-family-display;
+  font-weight: 400;
+  text-transform: none;
+  color: $mg-bordo;
+  font-size: clamp(1.7rem, 3.2vw, 2.5rem);
+  line-height: 1.2;
+  margin: 0 0 14px;
+}
+
+.ficha-resumen {
+  list-style: none;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 22px;
+  padding: 0;
+  margin: 0;
+
+  li {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 0.98rem;
+  }
+
+  .fa {
+    color: $mg-rosa;
+  }
+}
+
+.ficha .ficha-precio {
+  font-family: $font-family-display;
+  font-size: clamp(1.6rem, 2.6vw, 2.2rem) !important;
+  color: $mg-bordo;
+  white-space: nowrap;
+  margin: 0;
+}
+
+// ---- Galería: foto grande a la izquierda y 4 chicas en grilla ----
+.ficha-galeria {
+  display: grid;
+  grid-template-columns: 2fr 1fr;
+  gap: 10px;
+  height: clamp(320px, 42vw, 540px);
+  border-radius: 14px;
+  overflow: hidden;
+  margin-bottom: 50px;
+
+  &--simple {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  // minmax(0, …): con 1fr a secas la columna tomaba el ancho natural de
+  // la foto (1600px) y la página se desbordaba en celular.
+  @media (max-width: 767px) {
+    grid-template-columns: minmax(0, 1fr);
+    height: auto;
+
+    .ficha-galeria-principal {
+      aspect-ratio: 4 / 3;
+    }
+
+    .ficha-galeria-lado {
+      display: none;
+    }
+  }
+}
+
+.ficha-galeria-lado {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  grid-template-rows: 1fr 1fr;
+  gap: 10px;
+  min-height: 0;
+}
+
+.ficha-galeria-item {
+  position: relative;
+  display: block;
+  width: 100%;
+  height: 100%;
+  min-height: 0;
+  padding: 0;
+  border: 0;
+  background: $mg-arena;
+  overflow: hidden;
+  cursor: zoom-in;
+
+  img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+    transition: transform 0.8s ease;
+  }
+
+  // Mismo zoom suave que las tarjetas de la home.
+  &:hover img,
+  &:focus-visible img {
+    transform: scale(1.06);
+  }
+
+  &:focus-visible {
+    outline: 3px solid $mg-rosa;
+    outline-offset: -3px;
+  }
+}
+
+.ficha-galeria-total {
+  position: absolute;
+  right: 14px;
+  bottom: 14px;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 7px 14px;
+  border-radius: 20px;
+  background: rgba($mg-bordo, 0.85);
+  color: $mg-arena;
+  font-family: $font-family-display;
+  font-size: 0.75rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.ficha-galeria-mas {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba($mg-bordo, 0.6);
+  color: $mg-arena;
+  font-family: $font-family-display;
+  font-size: 1.8rem;
+}
+
+// ---- Cuerpo: contenido + tarjeta de contacto fija al costado ----
+.ficha-cuerpo {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 340px;
+  gap: 50px;
+  align-items: start;
+
+  @media (max-width: 991px) {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 10px;
+  }
+}
+
+// .ficha delante: le gana a "section:nth-child(odd)" de ATP, que pinta
+// de fondo oscuro una sección sí y una no.
+.ficha .ficha-bloque {
+  background: transparent;
+  padding: 0 0 34px;
+  margin-bottom: 34px;
+  border-bottom: 1px solid rgba($mg-bordo, 0.12);
+
+  &:last-child {
+    border-bottom: 0;
+    margin-bottom: 0;
+  }
+}
+
+// Tenor Sans y no Utile: varios subtítulos llevan tilde (Descripción, Ubicación).
+.ficha-subtitulo {
+  font-family: $font-family-display;
+  font-weight: 400;
+  font-synthesis: none;
+  font-size: 1.5rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: $mg-bordo;
+  margin: 0 0 18px;
+}
+
+.ficha .ficha-descripcion p {
+  font-size: 1.02rem !important;
+  line-height: 1.7;
+  margin-bottom: 14px;
+}
+
+.ficha-notas {
+  margin-top: 22px;
+  padding: 16px 18px;
+  border-left: 3px solid $mg-rosa;
+  background: rgba($mg-arena, 0.45);
+  border-radius: 0 8px 8px 0;
+
+  p {
+    font-size: 0.86rem !important;
+    color: $mg-cacao !important;
+    margin-bottom: 6px;
+
+    &:last-child {
+      margin-bottom: 0;
+    }
+  }
+}
+
+.ficha-datos {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0 40px;
+  margin: 0;
+
+  @media (max-width: 575px) {
+    grid-template-columns: 1fr;
+  }
+
+  div {
+    display: flex;
+    justify-content: space-between;
+    gap: 16px;
+    padding: 11px 0;
+    border-bottom: 1px dashed rgba($mg-bordo, 0.15);
+  }
+
+  dt {
+    font-weight: 600;
+  }
+
+  dd {
+    margin: 0;
+    text-align: right;
+  }
+}
+
+.ficha-comodidades {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+  gap: 24px;
+
+  h3 {
+    font-family: $font-family-display;
+    font-weight: 400;
+    font-size: 0.85rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: $mg-cacao;
+    margin: 0 0 10px;
+  }
+
+  ul {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+  }
+
+  li {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 4px 0;
+  }
+
+  .fa {
+    color: $mg-rosa;
+  }
+}
+
+.ficha-planos {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+  gap: 14px;
+}
+
+.ficha-plano {
+  padding: 8px;
+  border: 1px solid rgba($mg-bordo, 0.15);
+  border-radius: 10px;
+  background: #fff;
+  cursor: zoom-in;
+  transition: box-shadow 0.25s ease;
+
+  img {
+    width: 100%;
+    aspect-ratio: 4 / 3;
+    object-fit: contain;
+    display: block;
+  }
+
+  &:hover,
+  &:focus-visible {
+    box-shadow: 0 6px 20px rgba($mg-bordo, 0.15);
+  }
+
+  &:focus-visible {
+    outline: 3px solid $mg-rosa;
+  }
+}
+
+.ficha .ficha-mapa-dir {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 14px;
+
+  .fa {
+    color: $mg-rosa;
+  }
+}
+
+.ficha-mapa {
+  border-radius: 14px;
+  overflow: hidden;
+  aspect-ratio: 16 / 9;
+  background: $mg-arena;
+
+  iframe {
+    width: 100%;
+    height: 100%;
+    border: 0;
+    display: block;
+  }
+}
+
+// ---- Tarjeta de contacto ----
+.ficha-contacto {
+  position: sticky;
+  top: 100px;
+
+  @media (max-width: 991px) {
+    position: static;
+  }
+}
+
+.ficha-contacto-card {
+  background: #fff;
+  border: 1px solid rgba($mg-bordo, 0.12);
+  border-radius: 14px;
+  box-shadow: 0 6px 24px rgba($mg-bordo, 0.08);
+  padding: 26px 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.ficha .ficha-contacto-precio {
+  font-family: $font-family-display;
+  font-size: 1.7rem !important;
+  margin: 0 0 6px;
+}
+
+.ficha-agente {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 12px 0;
+  border-top: 1px solid rgba($mg-bordo, 0.1);
+  border-bottom: 1px solid rgba($mg-bordo, 0.1);
+
+  img {
+    width: 64px;
+    height: 64px;
+    border-radius: 50%;
+    object-fit: cover;
+    flex: 0 0 64px;
+  }
+
+  p {
+    margin: 0;
+  }
+}
+
+.ficha .ficha-agente-nombre {
+  font-weight: 600;
+  font-size: 1rem !important;
+}
+
+.ficha .ficha-agente-cargo {
+  font-size: 0.85rem !important;
+  color: $mg-cacao;
+}
+
+.ficha .ficha-contacto-texto {
+  font-size: 0.95rem !important;
+  margin: 4px 0;
+}
+
+.ficha-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  width: 100%;
+  padding: 12px 16px;
+  border: 1px solid rgba($mg-bordo, 0.3);
+  border-radius: 8px;
+  background: transparent;
+  color: $mg-bordo;
+  font-family: $font-family-display;
+  font-size: 0.8rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  transition: background-color 0.25s ease, border-color 0.25s ease, color 0.25s ease;
+
+  .fa {
+    font-size: 1.1rem;
+  }
+
+  &:hover,
+  &:focus {
+    background: $mg-rosa;
+    border-color: $mg-rosa;
+    color: $mg-bordo;
+    text-decoration: none;
+  }
+
+  &--primario {
+    background: $mg-bordo;
+    border-color: $mg-bordo;
+    color: $mg-arena;
+
+    &:hover,
+    &:focus {
+      background: $mg-cacao;
+      border-color: $mg-cacao;
+      color: $mg-arena;
+    }
+  }
+}
+
+// ---- Visor de fotos en pantalla completa ----
+.ficha-visor {
+  position: fixed;
+  inset: 0;
+  z-index: 2000;
+  background: rgba($mg-bordo, 0.96);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 60px 70px;
+
+  @media (max-width: 767px) {
+    padding: 60px 10px;
+  }
+}
+
+.ficha-visor-figura {
+  margin: 0;
+  max-width: 100%;
+  max-height: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+
+  img {
+    max-width: 100%;
+    max-height: calc(100vh - 150px);
+    object-fit: contain;
+    border-radius: 6px;
+    display: block;
+  }
+}
+
+// Los planos son dibujos sobre blanco: un fondo claro los deja leer.
+.ficha-visor--plano .ficha-visor-figura img {
+  background: #fff;
+  padding: 10px;
+}
+
+.ficha-visor-contador {
+  color: $mg-arena;
+  font-family: $font-family-display;
+  letter-spacing: 0.1em;
+  font-size: 0.9rem;
+}
+
+.ficha-visor-cerrar,
+.ficha-visor-nav {
+  position: absolute;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 48px;
+  height: 48px;
+  border: 0;
+  border-radius: 50%;
+  background: rgba($mg-arena, 0.15);
+  color: $mg-arena;
+  font-size: 1.3rem;
+  cursor: pointer;
+  transition: background-color 0.25s ease;
+
+  &:hover,
+  &:focus-visible {
+    background: $mg-rosa;
+    color: $mg-bordo;
+  }
+
+  &:focus-visible {
+    outline: 2px solid $mg-arena;
+    outline-offset: 2px;
+  }
+}
+
+.ficha-visor-cerrar {
+  top: 14px;
+  right: 14px;
+}
+
+.ficha-visor-nav {
+  top: 50%;
+  transform: translateY(-50%);
+}
+
+.ficha-visor-prev {
+  left: 12px;
+}
+
+.ficha-visor-next {
+  right: 12px;
+}
+
+@media (max-width: 767px) {
+  // En celular las flechas bajan para no tapar la foto.
+  .ficha-visor-nav {
+    top: auto;
+    bottom: 14px;
+    transform: none;
+  }
+
+  .ficha-visor-prev {
+    left: calc(50% - 60px);
+  }
+
+  .ficha-visor-next {
+    right: calc(50% - 60px);
+  }
+}
+
+// ---- Pie ----
+.ficha-footer {
+  background: $mg-bordo url(../imgs/marca/trama/trama-bordo.jpg) center / cover no-repeat;
+  padding: 40px 0 20px;
+
+  p,
+  a {
+    color: $mg-arena;
+  }
+
+  p {
+    font-size: 0.9rem !important;
+    margin: 0;
+  }
+
+  a:hover {
+    color: $mg-rosa;
+  }
+}

@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+    <meta name="description" content="Propiedades en venta y alquiler de Estudio MG — Inmobiliario &amp; Jurídico, Atlántida, Canelones.">
+    <meta name="robots" content="index, follow">
+
+    <!-- Vista previa al compartir. Es la misma para todas las fichas: las
+         redes no ejecutan JavaScript. Cuando la ficha se arme en el servidor
+         (etapa de base de datos) cada propiedad va a tener su foto y título. -->
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="Estudio MG">
+    <meta property="og:title" content="Propiedades — Estudio MG">
+    <meta property="og:description" content="Propiedades en venta y alquiler de Estudio MG — Inmobiliario &amp; Jurídico, Atlántida, Canelones.">
+    <meta property="og:locale" content="es_UY">
+    <meta property="og:image" content="https://estudiomg.uy/assets/imgs/marca/compartir.png">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:image" content="https://estudiomg.uy/assets/imgs/marca/compartir.png">
+
+    <title>Propiedad — Estudio MG</title>
+    <link rel="canonical" href="https://estudiomg.uy/propiedad.html">
+    <link rel="icon" type="image/svg+xml" href="assets/imgs/marca/svg/favicon-beige.svg">
+    <link rel="icon" type="image/x-icon" href="assets/imgs/favicon.ico">
+    <link rel="stylesheet" href="assets/css/styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
+</head>
+
+<!-- Ficha de una propiedad: propiedad.html?p=<slug>. El contenido lo arma
+     assets/js/propiedad.js con los datos de assets/js/propiedades-data.js. -->
+<body class="pagina-ficha" id="body">
+
+    <a class="skip-link" href="#contenido-principal">Saltar al contenido principal</a>
+
+    <!-- Page Navbar -->
+    <nav id="scrollspy" class="navbar page-navbar navbar-light navbar-expand-md fixed-top" data-spy="affix"
+        data-offset-top="20">
+        <div class="container">
+            <a class="navbar-brand" href="index.html">
+                <img src="assets/imgs/marca/svg/logo-horizontal-beige.svg" alt="Estudio MG — Inmobiliario &amp; Jurídico" id="logo-atp">
+                <img src="assets/imgs/marca/svg/favicon-beige.svg" alt="Estudio MG" id="logo-insignia">
+            </a>
+
+            <nav class="navbar navbar-light bg-light">
+                <button class="navbar-toggler" type="button" data-toggle="collapse"
+                    data-target="#navbarSupportedContent" aria-controls="navbarSupportedContent" aria-expanded="false"
+                    aria-label="Toggle navigation">
+                    <span class="navbar-toggler-icon"></span>
+                </button>
+            </nav>
+
+            <div class="collapse navbar-collapse flew-row justify-content-end" id="navbarSupportedContent">
+                <ul class="navbar-nav ml-auto">
+                    <li class="nav-item">
+                        <a class="nav-link" href="index.html#home">Home</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="index.html#quienes-somos">Nosotras</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link active" href="index.html#servicios-inmobiliarios" aria-current="page">Servicios inmobiliarios</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="index.html#estudio-juridico">Estudio juridico</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="index.html#seguros">Seguros</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="index.html#interiorismo">Interiorismo</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="index.html#contact">Contacto</a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav><!-- End of Page Navbar -->
+
+    <!-- Whatsapp button (propiedad.js le agrega el nombre de la propiedad al mensaje) -->
+    <a class="whatsapp-button" href="https://api.whatsapp.com/send?phone=59893370351" target="_blank"
+        rel="noopener noreferrer" aria-label="Escribinos por WhatsApp">
+        <i class="fa fa-whatsapp" aria-hidden="true"></i>
+    </a>
+
+    <main id="contenido-principal">
+        <div id="ficha" class="ficha" aria-live="polite">
+            <noscript>
+                <div class="container">
+                    <p class="ficha-aviso">Para ver la ficha de la propiedad hace falta tener JavaScript activado.
+                        <a href="index.html#obras-teatrales">Volver a propiedades</a></p>
+                </div>
+            </noscript>
+        </div>
+    </main>
+
+    <!-- Visor de fotos en pantalla completa -->
+    <div class="ficha-visor" id="ficha-visor" role="dialog" aria-modal="true" aria-label="Fotos de la propiedad" hidden>
+        <button type="button" class="ficha-visor-cerrar" aria-label="Cerrar"><i class="fa fa-times" aria-hidden="true"></i></button>
+        <button type="button" class="ficha-visor-nav ficha-visor-prev" aria-label="Foto anterior"><i class="fa fa-chevron-left" aria-hidden="true"></i></button>
+        <figure class="ficha-visor-figura">
+            <img src="" alt="">
+            <figcaption class="ficha-visor-contador"></figcaption>
+        </figure>
+        <button type="button" class="ficha-visor-nav ficha-visor-next" aria-label="Foto siguiente"><i class="fa fa-chevron-right" aria-hidden="true"></i></button>
+    </div>
+
+    <!-- Footer -->
+    <footer class="ficha-footer">
+        <div class="container">
+            <nav class="footer-sitemap" aria-label="Mapa del sitio">
+                <ul>
+                    <li><a href="index.html#home">Home</a></li>
+                    <li><a href="index.html#quienes-somos">Nosotras</a></li>
+                    <li><a href="index.html#servicios-inmobiliarios">Servicios inmobiliarios</a></li>
+                    <li><a href="index.html#estudio-juridico">Estudio juridico</a></li>
+                    <li><a href="index.html#seguros">Seguros</a></li>
+                    <li><a href="index.html#interiorismo">Interiorismo</a></li>
+                    <li><a href="index.html#contact">Contacto</a></li>
+                </ul>
+            </nav>
+            <p>Copyright
+                <script>document.write(new Date().getFullYear())</script> &copy; by <a
+                    href="http://www.studiocaroca.com.ar" target="_blank"><picture>
+                        <source media="(max-width: 700px)" srcset="assets/imgs/logo-caroca-black.svg">
+                        <img src="assets/imgs/logo-caroca.svg" alt="Studio caroca" height="70" class="logo-caroca">
+                    </picture></a>
+            </p>
+        </div>
+    </footer><!-- End of Footer-->
+
+    <!-- core  -->
+    <script src="assets/vendors/jquery/jquery-3.4.1.js"></script>
+    <script src="assets/vendors/bootstrap/bootstrap.bundle.js"></script>
+
+    <!-- bootstrap affix -->
+    <script src="assets/vendors/bootstrap/bootstrap.affix.js"></script>
+
+    <script src="assets/js/atp.js"></script>
+    <script src="assets/js/propiedades-data.js"></script>
+    <script src="assets/js/propiedad.js"></script>
+</body>
+
+</html>

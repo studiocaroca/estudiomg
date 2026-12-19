@@ -1,0 +1,66 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Por ahora a mano. En la etapa de base de datos se va a generar solo
+     (sitemap.php) con las propiedades publicadas desde el panel, y con las
+     direcciones definitivas /propiedades/<slug>/ (las mismas del WordPress). -->
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+  <url>
+    <loc>https://estudiomg.uy/</loc>
+    <lastmod>2026-12-19</lastmod>
+    <priority>1.00</priority>
+  </url>
+  <url>
+    <loc>https://estudiomg.uy/propiedad.html?p=apartamento-en-venta-amplio-y-luminoso</loc>
+    <lastmod>2026-12-19</lastmod>
+    <priority>0.80</priority>
+  </url>
+  <url>
+    <loc>https://estudiomg.uy/propiedad.html?p=propiedad-unica-en-san-luis</loc>
+    <lastmod>2026-12-19</lastmod>
+    <priority>0.80</priority>
+  </url>
+  <url>
+    <loc>https://estudiomg.uy/propiedad.html?p=oportunidad-en-balneario-san-luis</loc>
+    <lastmod>2026-12-19</lastmod>
+    <priority>0.80</priority>
+  </url>
+  <url>
+    <loc>https://estudiomg.uy/propiedad.html?p=gran-propiedad-en-venta-en-atlantida</loc>
+    <lastmod>2026-12-19</lastmod>
+    <priority>0.80</priority>
+  </url>
+  <url>
+    <loc>https://estudiomg.uy/propiedad.html?p=apartamento-en-excelente-ubicacion-en-la-floresta</loc>
+    <lastmod>2026-12-19</lastmod>
+    <priority>0.80</priority>
+  </url>
+  <url>
+    <loc>https://estudiomg.uy/propiedad.html?p=espectacular-terreno-en-la-floresta</loc>
+    <lastmod>2026-12-19</lastmod>
+    <priority>0.80</priority>
+  </url>
+  <url>
+    <loc>https://estudiomg.uy/propiedad.html?p=se-vende-terreno-frente-ruta-interbalnearia</loc>
+    <lastmod>2026-12-19</lastmod>
+    <priority>0.80</priority>
+  </url>
+  <url>
+    <loc>https://estudiomg.uy/propiedad.html?p=espectacular-propiedad-en-la-floresta</loc>
+    <lastmod>2026-12-19</lastmod>
+    <priority>0.80</priority>
+  </url>
+  <url>
+    <loc>https://estudiomg.uy/propiedad.html?p=villa-paradise</loc>
+    <lastmod>2026-12-19</lastmod>
+    <priority>0.80</priority>
+  </url>
+  <url>
+    <loc>https://estudiomg.uy/propiedad.html?p=campo-con-costa-de-arroyo</loc>
+    <lastmod>2026-12-19</lastmod>
+    <priority>0.80</priority>
+  </url>
+  <url>
+    <loc>https://estudiomg.uy/propiedad.html?p=espectacular-propiedad-en-rambla-de-la-floresta</loc>
+    <lastmod>2026-12-19</lastmod>
+    <priority>0.80</priority>
+  </url>
+</urlset>

@@ -1,0 +1,240 @@
+// =====================================================================
+// Home (Estudio MG): franjas con fotos a la izquierda y palabras que
+// pasan a bold de a una a la derecha.
+// =====================================================================
+
+$home-bg: whitesmoke;
+
+.home-hero {
+  position: relative;
+  display: flex;
+  align-items: center;
+  min-height: 100vh;
+  min-height: 100dvh;
+  padding: 90px 0 70px; // deja lugar a la barra de navegación
+  background: $home-bg;
+  overflow: hidden;
+}
+
+// ---------- Franjas con fotos ----------
+// Distribución según el boceto: 5 filas; la 3ª tiene dos fotos
+// (puerta y firma) que comparten el borde y se lo van pasando.
+
+.home-hero__bands {
+  --rad: 24px; // radio de las puntas de todas las franjas
+  flex: 0 0 58%;
+  display: flex;
+  flex-direction: column;
+  height: min(76vh, 680px); // más alto = se ve más de cada foto
+}
+
+.home-row {
+  position: relative;
+  flex: var(--h, 1) 1 0;
+  min-height: 0;
+}
+
+// Cada foto ocupa toda la fila; la forma es un recorte (clip-path) que
+// se abre y se cierra, así la foto queda quieta y se ve más o menos de
+// ella. Terminaciones cuadradas con las puntas redondeadas (--rad).
+.home-band {
+  --l1: 10%; --r1: 30%;   // recorte izquierdo / derecho, posición A
+  --l2: 0%;  --r2: 45%;   // posición B
+  --dur: 14s;
+  --delay: 0s;
+  --corners: var(--rad);                        // sup-izq sup-der inf-der inf-izq
+
+  position: absolute;
+  // 1 px más alto arriba y abajo: las fotos vecinas se pisan apenas y no
+  // queda una raya del fondo entre filas.
+  inset: -1px 0;
+  background-repeat: no-repeat;
+  background-size: var(--bs, cover);
+  background-position: var(--bp, center);
+  clip-path: inset(var(--cy, 0px) var(--r1) var(--cy, 0px) var(--l1) round var(--corners));
+  animation: homeBand var(--dur) ease-in-out var(--delay) infinite alternate;
+}
+
+@keyframes homeBand {
+  from { clip-path: inset(var(--cy, 0px) var(--r1) var(--cy, 0px) var(--l1) round var(--corners)); }
+  to   { clip-path: inset(var(--cy, 0px) var(--r2) var(--cy, 0px) var(--l2) round var(--corners)); }
+}
+
+// Terminaciones cóncavas (izquierda o derecha): entra el fondo con la misma forma que las
+// demás terminaciones (rectángulo del alto de la franja con las puntas
+// redondeadas). La entrada del fondo es un elemento aparte (.home-notch,
+// hermano de la franja y fuera del recorte, para que no quede una línea
+// fina en el borde) con su propio movimiento.
+.home-band--concava-izq {
+  --tip: 0px;                                   // las puntas terminan en punta
+  --corners: var(--tip) var(--rad) var(--rad) var(--tip);
+}
+
+.home-band--concava-der {
+  --tip: 0px;
+  --corners: var(--rad) var(--tip) var(--tip) var(--rad);
+}
+
+.home-notch {
+  // Cuánto entra el fondo (n1 ↔ n2), medido desde el borde de su lado,
+  // y ritmo propios: entra y sale mostrando más o menos de la foto.
+  --n1: 10%; --n2: 30%; --ndur: 10s; --ndelay: 0s;
+
+  position: absolute;
+  z-index: 1;
+  top: -1px;      // acompaña el 1 px extra de las fotos
+  bottom: -1px;
+  width: 40%;
+  left: calc(var(--n1) - 40%);
+  background: $home-bg;
+  border-radius: var(--rad);
+  animation: homeNotch var(--ndur) ease-in-out var(--ndelay) infinite alternate;
+}
+
+@keyframes homeNotch {
+  from { left: calc(var(--n1) - 40%); }
+  to   { left: calc(var(--n2) - 40%); }
+}
+
+// Entrada desde la derecha: n se mide desde el borde derecho de la fila.
+.home-notch--der {
+  left: auto;
+  right: calc(var(--n1) - 40%);
+  animation-name: homeNotchDer;
+}
+
+@keyframes homeNotchDer {
+  from { right: calc(var(--n1) - 40%); }
+  to   { right: calc(var(--n2) - 40%); }
+}
+
+// Alto relativo de cada fila (proporciones del boceto).
+.home-row--1 { --h: 1.2; }
+.home-row--2 { --h: 1.37; }
+.home-row--3 { --h: 1; }
+.home-row--4 { --h: 2.25; }
+.home-row--5 { --h: 1; }
+
+// Recortes (A ↔ B), encuadre de cada foto y ritmo.
+// Un recorte izquierdo negativo hace que la franja salga del borde.
+// Familia: el borde izquierdo de la foto queda fijo; lo que se mueve es
+// el fondo que entra (notch), de poco a bastante adentro de la foto.
+.home-band--familia  { --l1: 14%;  --r1: 36%; --l2: 14%;  --r2: 32%; --dur: 13s;
+                       --bs: 54% auto; --bp: 30% 38%; }
+.home-notch--familia { --n1: calc(14% + var(--rad)); --n2: 34%; --ndur: 9s; --ndelay: -2s; }
+// Living: el borde derecho queda fijo y entra el fondo desde la derecha.
+.home-band--living   { --l1: 8%;   --r1: 50%; --l2: 3%;   --r2: 50%; --dur: 16s; --delay: -5s;
+                       --bs: 50% auto; --bp: 0 63%; }
+.home-notch--living  { --n1: calc(50% + var(--rad)); --n2: 64%; --ndur: 11s; --ndelay: -6s; }
+// Puerta y firma: misma duración y retraso, así el borde que comparten
+// se mueve junto (una se achica mientras la otra crece).
+.home-band--puerta   { --l1: -10%; --r1: 66%; --l2: -10%; --r2: 76%; --dur: 12s; --delay: -2s;
+                       --bs: 35% auto; --bp: 0 40%; }
+.home-band--firma    { --l1: 34%;  --r1: 0%;  --l2: 24%;  --r2: 0%;  --dur: 12s; --delay: -2s;
+                       --bs: 76% auto; --bp: 100% 66%; }
+// Reunión: borde derecho fijo, entra el fondo desde la derecha.
+.home-band--reunion  { --l1: -10%; --r1: 24%; --l2: -10%; --r2: 24%; --dur: 18s; --delay: -7s;
+                       --bs: 76% auto; --bp: 0 45%; }
+.home-notch--reunion { --n1: calc(24% + var(--rad)); --n2: 44%; --ndur: 12s; --ndelay: -3s; }
+// Justicia: borde izquierdo fijo, entra el fondo desde la izquierda.
+.home-band--justicia { --l1: 30%;  --r1: 13%; --l2: 30%;  --r2: 20%; --dur: 15s; --delay: -3s;
+                       --bs: 57% auto; --bp: 69% 30%; }
+.home-notch--justicia { --n1: calc(30% + var(--rad)); --n2: 50%; --ndur: 10s; --ndelay: -8s; }
+
+// ---------- Palabras ----------
+
+.home-hero__words {
+  flex: 1 1 auto;
+  margin: 0;
+  padding: 0 6vw 0 2vw;
+  list-style: none;
+  text-align: right;
+
+  li {
+    // Utile Display (marca). Tiene un solo grosor y no tiene itálica:
+    // la itálica y el bold los genera el navegador. Palabras sin tildes.
+    font-family: "Utile Display", $font-family-display;
+    font-style: italic;
+    font-weight: 400;
+    font-synthesis: weight style;
+    font-size: clamp(2rem, 4.2vw, 4.4rem);
+    line-height: 1.4; // 4 palabras ocupan el alto que ocupaban 5 a 1.12
+    text-transform: uppercase;
+    letter-spacing: 0.01em;
+    color: $mg-rosa;
+
+    // La versión regular y la bold están superpuestas en la misma celda,
+    // alineadas a la derecha: la celda ya mide lo que la bold, así nada
+    // se corre. Al activarse, la regular se desvanece y la bold aparece.
+    display: grid;
+    justify-items: end;
+  }
+
+  .home-word {
+    // Toma la fuente del <li> (la regla global "* { font-family }" se la pisaba).
+    font-family: inherit;
+    grid-area: 1 / 1;
+    // Corto: el cambio se nota suave pero casi no se ven las dos
+    // versiones superpuestas.
+    transition: opacity 0.35s ease-out;
+  }
+
+  .home-word--bold {
+    font-weight: 700;
+    color: $mg-cacao;
+    opacity: 0;
+  }
+
+  li.is-active {
+    .home-word { opacity: 0; }
+    .home-word--bold { opacity: 1; }
+  }
+}
+
+// ---------- Flecha para bajar ----------
+
+.home-hero__next {
+  position: absolute;
+  left: 50%;
+  bottom: 18px;
+  transform: translateX(-50%);
+  color: $mg-rosa;
+  font-size: 1.6rem;
+  line-height: 1;
+  padding: 8px 14px;
+
+  &:hover,
+  &:focus {
+    color: $mg-cacao;
+  }
+}
+
+// ---------- Mobile: palabras arriba, franjas abajo ----------
+
+@media (max-width: 767px) {
+  .home-hero {
+    flex-direction: column-reverse;
+    justify-content: center;
+    gap: 24px;
+  }
+
+  .home-hero__bands {
+    flex: none;
+    width: 100%;
+    height: 48vh;
+  }
+
+  .home-hero__words {
+    flex: none;
+    width: 100%;
+    padding: 0 24px;
+
+    li {
+      font-size: clamp(1.6rem, 8vw, 2.4rem);
+    }
+  }
+}
+
+// Movimiento: por decisión de la clienta la home se mueve siempre, aunque
+// el sistema tenga "reducir movimiento" activado (igual que el botón de
+// WhatsApp).

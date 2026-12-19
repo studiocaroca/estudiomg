@@ -1,0 +1,5 @@
+User-agent: *
+Disallow: /admin/
+Disallow: /obras.json
+
+Sitemap: https://estudiomg.uy/sitemap.xml

@@ -1,0 +1,313 @@
+// Búsqueda de propiedades — dentro de Servicios inmobiliarios, sobre
+// fondo whitesmoke. Datos en assets/js/propiedades-data.js; la ficha de
+// cada propiedad está en _propiedad.scss.
+
+.prop-search {
+  margin-top: 40px;
+  text-align: left;
+}
+
+// ---- Filtros ----
+.prop-filters {
+  background: #fff;
+  border: 1px solid rgba($mg-bordo, 0.12);
+  border-radius: 14px;
+  box-shadow: 0 6px 24px rgba($mg-bordo, 0.08);
+  padding: 22px 24px;
+  display: grid;
+  grid-template-columns: auto repeat(4, minmax(0, 1fr)) auto;
+  gap: 16px;
+  align-items: end;
+
+  @media (max-width: 1199px) {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  @media (max-width: 640px) {
+    grid-template-columns: 1fr;
+  }
+}
+
+.prop-field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  min-width: 0;
+
+  label,
+  legend {
+    font-family: $font-family-display;
+    font-size: 0.72rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: $mg-cacao;
+    margin: 0;
+  }
+
+  select,
+  input {
+    height: 44px;
+    border: 1px solid rgba($mg-bordo, 0.25);
+    border-radius: 8px;
+    background: #fff;
+    color: $mg-bordo;
+    padding: 0 12px;
+    font-size: 0.95rem;
+    width: 100%;
+
+    &:focus {
+      outline: 2px solid $mg-rosa;
+      outline-offset: 1px;
+      border-color: $mg-rosa;
+    }
+  }
+}
+
+// Comprar / Alquilar / Todas como botones segmentados.
+.prop-op {
+  border: 0;
+  padding: 0;
+  margin: 0;
+  min-width: 0;
+}
+
+.prop-op-options {
+  display: inline-flex;
+  border: 1px solid rgba($mg-bordo, 0.25);
+  border-radius: 8px;
+  overflow: hidden;
+  height: 44px;
+
+  input {
+    position: absolute;
+    opacity: 0;
+    width: 1px;
+    height: 1px;
+  }
+
+  label {
+    display: flex;
+    align-items: center;
+    padding: 0 16px;
+    margin: 0;
+    cursor: pointer;
+    font-family: $font-family-display;
+    font-size: 0.8rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: $mg-bordo;
+    transition: background-color 0.2s ease, color 0.2s ease;
+
+    & + input + label {
+      border-left: 1px solid rgba($mg-bordo, 0.25);
+    }
+  }
+
+  input:checked + label {
+    background: $mg-bordo;
+    color: $mg-arena;
+  }
+
+  input:focus-visible + label {
+    outline: 2px solid $mg-rosa;
+    outline-offset: -2px;
+  }
+}
+
+.prop-actions {
+  display: flex;
+  gap: 10px;
+
+  @media (max-width: 1199px) {
+    grid-column: 1 / -1;
+    justify-content: flex-end;
+  }
+}
+
+.prop-btn {
+  height: 44px;
+  padding: 0 22px;
+  border-radius: 8px;
+  border: 1px solid $mg-bordo;
+  font-family: $font-family-display;
+  font-size: 0.8rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: background-color 0.2s ease, color 0.2s ease;
+
+  &--primary {
+    background: $mg-bordo;
+    color: $mg-arena;
+
+    &:hover { background: $mg-cacao; border-color: $mg-cacao; }
+  }
+
+  &--ghost {
+    background: transparent;
+    color: $mg-bordo;
+
+    &:hover { background: rgba($mg-bordo, 0.06); }
+  }
+}
+
+// ---- Resultados ----
+.prop-count {
+  margin: 26px 0 16px;
+  font-size: 0.9rem;
+  color: $mg-cacao;
+}
+
+.prop-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 28px;
+
+  @media (max-width: 991px) {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  @media (max-width: 640px) {
+    grid-template-columns: 1fr;
+  }
+}
+
+.prop-card {
+  background: #fff;
+  border-radius: 14px;
+  overflow: hidden;
+  box-shadow: 0 4px 18px rgba($mg-bordo, 0.08);
+  display: flex;
+  flex-direction: column;
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+
+  &:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 10px 28px rgba($mg-bordo, 0.16);
+  }
+}
+
+.prop-card-img {
+  display: block;
+  position: relative;
+  aspect-ratio: 4 / 3;
+  overflow: hidden;
+
+  img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+    transition: transform 0.8s ease;
+  }
+}
+
+// Al pasar el mouse por la tarjeta la foto se acerca despacio
+// (la tarjeta además sube 4px): da sensación de movimiento.
+.prop-card:hover .prop-card-img img {
+  transform: scale(1.08);
+}
+
+.prop-badge {
+  position: absolute;
+  top: 14px;
+  left: 14px;
+  padding: 5px 12px;
+  border-radius: 20px;
+  font-family: $font-family-display;
+  font-size: 0.7rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+
+  &--venta { background: $mg-bordo; color: $mg-arena; }
+  &--alquiler { background: $mg-arena; color: $mg-bordo; }
+}
+
+.prop-card-body {
+  padding: 18px 20px 20px;
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+}
+
+.svc .prop-card-type {
+  font-size: 0.75rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: $mg-cacao;
+  margin: 0 0 6px;
+}
+
+// Título: siempre dos renglones de alto. Si es más largo se corta con
+// "…" en el segundo; si entra en uno, el segundo queda vacío para que
+// todas las tarjetas queden parejas.
+.prop-card-title {
+  font-family: $font-family-display;
+  font-size: 1.1rem;
+  line-height: 1.35;
+  color: $mg-bordo;
+  margin: 0 0 14px;
+  text-transform: none;
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  line-clamp: 2;
+  overflow: hidden;
+  min-height: calc(2em * 1.35);
+}
+
+.prop-card-data {
+  list-style: none;
+  padding: 0;
+  margin: 0 0 16px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 16px;
+  font-size: 0.85rem;
+  color: $mg-bordo;
+
+  .fa {
+    color: $mg-rosa;
+    margin-right: 6px;
+  }
+}
+
+.prop-card-foot {
+  margin-top: auto;
+  padding-top: 14px;
+  border-top: 1px solid rgba($mg-bordo, 0.1);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.prop-card-price {
+  font-family: $font-family-display;
+  font-size: 1.2rem;
+  color: $mg-bordo;
+}
+
+.prop-card-link {
+  font-family: $font-family-display;
+  font-size: 0.75rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: $mg-bordo;
+  padding: 8px 14px;
+  border: 1px solid rgba($mg-bordo, 0.3);
+  border-radius: 8px;
+
+  &:hover {
+    background: $mg-rosa;
+    border-color: $mg-rosa;
+    color: $mg-bordo;
+    text-decoration: none;
+  }
+}
+
+.svc .prop-empty {
+  text-align: center;
+  padding: 40px 0;
+  color: $mg-cacao;
+}
